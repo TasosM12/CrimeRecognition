@@ -13,9 +13,12 @@ def main():
     C.banner("Q1-Exploratory distributions")
     data=C.load_data()#i pick the data that  i want to use for the histogram and gaussian
     df=data.df
-    idx=np.concatenate([data.train,data.val])
+    idx = data.trainval                                   # TRAIN + VAL, χωρίς ετικέτες
     sub=df.iloc[idx]
     print(f" Using only Train+Val: n={len(sub)}" )
+        # σημειώσεις ποιότητας δεδομένων από το common (clipping, σταθερά χαρακτηριστικά)
+    notes = pd.DataFrame({"note": data.notes}, index=range(1, len(data.notes) + 1))
+    C.save_table(notes, "q1_data_notes", "Data quality notes produced by \\texttt{load\\_data()}")
 #--Histogram 
 cols=["hours.float","victim_age","latitude","longtitude"]
 xlabels={"hours_float":"hours_of_day","victim_age":"victim age(years)","latitude":"latitude(deg)","longitude":"longitube(deg)"}
